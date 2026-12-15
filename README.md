@@ -21,7 +21,7 @@ A live, procedural flower garden built from multilingual renderings of **Divyabh
 
 | Flower particles | Flower modes | Language entries | Text ejecta |
 | :---: | :---: | :---: | :---: |
-| **22,186** | **14** | **117 + Morse** | **6,400** |
+| **22,186** | **14** | **117 + Morse** | **Up to 6,400** |
 
 No video playback, framework, backend, or external graphics library is required.
 
@@ -55,7 +55,16 @@ This version keeps the camera focused on the whole flower instead of entering pe
 
 ## ✹ Text supernova
 
-The 6,400 ejecta are word sprites sampled from the full multilingual name catalog and colour palettes, not square debris. A visible language halo spreads different scripts around the blast while larger foreground words glow as they rush outward. The explosion now mixes multiple font styles so the supernova feels richer and more cinematic. Procedural gas, light and shockwave rings complement the text ejecta. The fragments gather into a bilingual text mask and resolve into the final name.
+The supernova uses a pool of 6,400 word particles sampled from the full multilingual name catalog and colour palettes, not square debris. Rendering starts with 1,800 particles and adapts between 700 and 6,400 according to measured rendering cost and frame cadence. Every quality level retains a complete cycle of unique spellings. A visible language halo spreads different scripts around the blast while larger foreground words glow as they rush outward. The explosion now mixes multiple font styles so the supernova feels richer and more cinematic. Procedural gas, light and shockwave rings complement the text ejecta. The fragments gather into a bilingual text mask and resolve into the final name.
+
+## ⚡ Supernova performance
+
+- Font sprites and their glow are generated once per flower selection and reused.
+- Immutable particle depth order is sorted once; no per-frame particle arrays or depth sorting.
+- Cached cloud textures replace repeated radial-gradient creation.
+- Adaptive particle density preserves the multilingual explosion on slower devices.
+
+Actual frame rates depend on the browser and hardware.
 
 ## 🌸 Flower collection
 
