@@ -1,7 +1,20 @@
 <!-- cinematic-vfx-2026:begin -->
-<p align="center">
-  <img src="./readme-vfx/cinematic-2026.svg" width="100%" alt="PETALS ROSE — MULTILINGUAL TYPOGRAPHY / TEXT SUPERNOVA" />
-</p>
+<p align="center"><img src="./readme-vfx/cinematic-2026.svg" width="100%" alt="Project-specific animated artwork" /></p>
+
+<div align="center">
+
+*Every petal carries a name. Every star remembers it.*
+
+[**Enter the flower universe**](https://divyabharathi2006.github.io/petals_Rose/)
+
+</div>
+
+## A three-act visual sequence
+
+**Act I — Bloom.** Multilingual words form a flower.  
+**Act II — Collapse.** The flower becomes a luminous core.  
+**Act III — Nova.** Text fragments scatter and reassemble.
+
 <!-- cinematic-vfx-2026:end -->
 
 <div align="center">
