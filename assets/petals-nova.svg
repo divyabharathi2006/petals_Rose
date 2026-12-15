@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+<title id="title">Petals Rose — Divyabharathi</title><desc id="desc">A luminous procedural rose, twinkling stars and orbital rings on a midnight background.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#100c20"/><stop offset=".55" stop-color="#1c1128"/><stop offset="1" stop-color="#090b19"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ff578d" stop-opacity=".25"/><stop offset="1" stop-color="#ff578d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="petal" x1="0" y1="1" x2=".85" y2="0"><stop stop-color="#45132e"/><stop offset=".52" stop-color="#b52b63"/><stop offset="1" stop-color="#ffc1d5"/></linearGradient>
+ <linearGradient id="ink"><stop stop-color="#fff2e6"/><stop offset=".48" stop-color="#ffb9d4"/><stop offset="1" stop-color="#e88ce7"/></linearGradient>
+ <linearGradient id="line"><stop stop-color="#e77fb1" stop-opacity="0"/><stop offset=".5" stop-color="#ff9bbe"/><stop offset="1" stop-color="#e77fb1" stop-opacity="0"/></linearGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="380" rx="18" fill="url(#bg)"/>
+<rect x="12" y="12" width="1176" height="356" rx="12" fill="none" stroke="#8e486d" stroke-opacity=".55"/>
+<ellipse cx="925" cy="185" rx="267" ry="182" fill="url(#halo)"><animate attributeName="opacity" values=".75;1;.75" dur="5s" repeatCount="indefinite"/></ellipse>
+
+<circle cx="281.2" cy="333.6" r="1.6" fill="#ffd9eb" opacity="0.14"><animate attributeName="opacity" values="0.14;.85;0.14" dur="5.4s" repeatCount="indefinite"/></circle>
+<circle cx="847.8" cy="249.7" r="0.4" fill="#ffd9eb" opacity="0.56"></circle>
+<circle cx="459.3" cy="291.8" r="1.1" fill="#ffd9eb" opacity="0.53"></circle>
+<circle cx="864.3" cy="136.5" r="1.2" fill="#ffd9eb" opacity="0.63"></circle>
+<circle cx="1054.0" cy="325.3" r="0.5" fill="#ffd9eb" opacity="0.46"><animate attributeName="opacity" values="0.46;.85;0.46" dur="5.4s" repeatCount="indefinite"/></circle>
+<circle cx="374.8" cy="38.9" r="1.3" fill="#ffd9eb" opacity="0.42"></circle>
+<circle cx="1138.3" cy="108.0" r="0.5" fill="#ffd9eb" opacity="0.43"></circle>
+<circle cx="998.7" cy="239.2" r="0.5" fill="#ffd9eb" opacity="0.31"></circle>
+<circle cx="169.7" cy="158.3" r="1.4" fill="#ffd9eb" opacity="0.37"><animate attributeName="opacity" values="0.37;.85;0.37" dur="4.1s" repeatCount="indefinite"/></circle>
+<circle cx="283.6" cy="195.8" r="1.6" fill="#ffd9eb" opacity="0.34"></circle>
+<circle cx="376.0" cy="253.4" r="1.5" fill="#ffd9eb" opacity="0.16"></circle>
+<circle cx="760.5" cy="223.7" r="1.2" fill="#ffd9eb" opacity="0.40"></circle>
+<circle cx="808.5" cy="305.9" r="0.7" fill="#ffd9eb" opacity="0.21"><animate attributeName="opacity" values="0.21;.85;0.21" dur="2.6s" repeatCount="indefinite"/></circle>
+<circle cx="660.3" cy="104.7" r="1.0" fill="#ffd9eb" opacity="0.40"></circle>
+<circle cx="527.2" cy="231.8" r="1.1" fill="#ffd9eb" opacity="0.41"></circle>
+<circle cx="923.8" cy="147.1" r="0.4" fill="#ffd9eb" opacity="0.60"></circle>
+<circle cx="437.4" cy="155.4" r="0.5" fill="#ffd9eb" opacity="0.43"><animate attributeName="opacity" values="0.43;.85;0.43" dur="5.2s" repeatCount="indefinite"/></circle>
+<circle cx="108.8" cy="211.3" r="0.5" fill="#ffd9eb" opacity="0.35"></circle>
+<circle cx="201.2" cy="266.5" r="1.6" fill="#ffd9eb" opacity="0.41"></circle>
+<circle cx="437.0" cy="268.5" r="1.4" fill="#ffd9eb" opacity="0.16"></circle>
+<circle cx="580.1" cy="266.2" r="1.5" fill="#ffd9eb" opacity="0.21"><animate attributeName="opacity" values="0.21;.85;0.21" dur="5.5s" repeatCount="indefinite"/></circle>
+<circle cx="289.4" cy="225.7" r="1.4" fill="#ffd9eb" opacity="0.55"></circle>
+<circle cx="389.9" cy="259.9" r="0.9" fill="#ffd9eb" opacity="0.25"></circle>
+<circle cx="1126.3" cy="39.3" r="1.6" fill="#ffd9eb" opacity="0.15"></circle>
+<circle cx="986.3" cy="108.9" r="0.8" fill="#ffd9eb" opacity="0.13"><animate attributeName="opacity" values="0.13;.85;0.13" dur="4.3s" repeatCount="indefinite"/></circle>
+<circle cx="893.5" cy="298.2" r="0.7" fill="#ffd9eb" opacity="0.26"></circle>
+<circle cx="57.1" cy="68.7" r="1.2" fill="#ffd9eb" opacity="0.23"></circle>
+<circle cx="193.5" cy="58.2" r="0.5" fill="#ffd9eb" opacity="0.22"></circle>
+<circle cx="803.8" cy="224.7" r="1.1" fill="#ffd9eb" opacity="0.29"><animate attributeName="opacity" values="0.29;.85;0.29" dur="5.0s" repeatCount="indefinite"/></circle>
+<circle cx="300.2" cy="258.0" r="1.2" fill="#ffd9eb" opacity="0.51"></circle>
+<circle cx="691.9" cy="74.4" r="1.3" fill="#ffd9eb" opacity="0.39"></circle>
+<circle cx="33.5" cy="186.5" r="0.7" fill="#ffd9eb" opacity="0.24"></circle>
+<circle cx="527.7" cy="325.4" r="0.6" fill="#ffd9eb" opacity="0.35"><animate attributeName="opacity" values="0.35;.85;0.35" dur="5.1s" repeatCount="indefinite"/></circle>
+<circle cx="569.0" cy="346.3" r="1.5" fill="#ffd9eb" opacity="0.52"></circle>
+<circle cx="624.5" cy="212.9" r="1.2" fill="#ffd9eb" opacity="0.59"></circle>
+<circle cx="37.0" cy="321.1" r="0.7" fill="#ffd9eb" opacity="0.14"></circle>
+<circle cx="585.1" cy="93.6" r="0.8" fill="#ffd9eb" opacity="0.19"><animate attributeName="opacity" values="0.19;.85;0.19" dur="4.6s" repeatCount="indefinite"/></circle>
+<circle cx="470.4" cy="78.4" r="1.5" fill="#ffd9eb" opacity="0.15"></circle>
+<circle cx="1069.8" cy="331.0" r="0.7" fill="#ffd9eb" opacity="0.53"></circle>
+<circle cx="567.6" cy="77.2" r="0.7" fill="#ffd9eb" opacity="0.37"></circle>
+<circle cx="341.6" cy="106.0" r="1.2" fill="#ffd9eb" opacity="0.36"><animate attributeName="opacity" values="0.36;.85;0.36" dur="5.7s" repeatCount="indefinite"/></circle>
+<circle cx="1008.8" cy="63.6" r="1.4" fill="#ffd9eb" opacity="0.23"></circle>
+<circle cx="773.8" cy="138.5" r="1.5" fill="#ffd9eb" opacity="0.33"></circle>
+<circle cx="1001.9" cy="322.3" r="0.6" fill="#ffd9eb" opacity="0.58"></circle>
+<circle cx="83.6" cy="80.9" r="0.7" fill="#ffd9eb" opacity="0.47"><animate attributeName="opacity" values="0.47;.85;0.47" dur="2.3s" repeatCount="indefinite"/></circle>
+<circle cx="671.2" cy="336.3" r="0.4" fill="#ffd9eb" opacity="0.57"></circle>
+<circle cx="609.2" cy="193.3" r="1.0" fill="#ffd9eb" opacity="0.36"></circle>
+<circle cx="569.4" cy="331.5" r="1.5" fill="#ffd9eb" opacity="0.54"></circle>
+<circle cx="853.5" cy="136.7" r="0.4" fill="#ffd9eb" opacity="0.58"><animate attributeName="opacity" values="0.58;.85;0.58" dur="3.9s" repeatCount="indefinite"/></circle>
+<circle cx="619.1" cy="255.3" r="0.8" fill="#ffd9eb" opacity="0.38"></circle>
+<circle cx="741.4" cy="269.9" r="0.4" fill="#ffd9eb" opacity="0.14"></circle>
+<circle cx="1132.6" cy="309.6" r="1.4" fill="#ffd9eb" opacity="0.57"></circle>
+<circle cx="748.1" cy="24.6" r="0.9" fill="#ffd9eb" opacity="0.35"><animate attributeName="opacity" values="0.35;.85;0.35" dur="4.3s" repeatCount="indefinite"/></circle>
+<circle cx="781.1" cy="202.7" r="1.5" fill="#ffd9eb" opacity="0.21"></circle>
+<circle cx="204.1" cy="164.5" r="1.2" fill="#ffd9eb" opacity="0.65"></circle>
+<circle cx="564.7" cy="141.0" r="0.6" fill="#ffd9eb" opacity="0.29"></circle>
+<circle cx="936.7" cy="156.2" r="1.0" fill="#ffd9eb" opacity="0.39"><animate attributeName="opacity" values="0.39;.85;0.39" dur="5.8s" repeatCount="indefinite"/></circle>
+<circle cx="1066.4" cy="54.9" r="1.6" fill="#ffd9eb" opacity="0.58"></circle>
+<circle cx="478.5" cy="335.5" r="1.6" fill="#ffd9eb" opacity="0.14"></circle>
+<circle cx="626.7" cy="311.1" r="0.6" fill="#ffd9eb" opacity="0.23"></circle>
+<circle cx="451.8" cy="234.0" r="0.4" fill="#ffd9eb" opacity="0.32"><animate attributeName="opacity" values="0.32;.85;0.32" dur="2.9s" repeatCount="indefinite"/></circle>
+<circle cx="318.2" cy="211.7" r="0.9" fill="#ffd9eb" opacity="0.60"></circle>
+<circle cx="938.2" cy="250.3" r="1.0" fill="#ffd9eb" opacity="0.60"></circle>
+<circle cx="610.4" cy="304.1" r="1.5" fill="#ffd9eb" opacity="0.61"></circle>
+<circle cx="255.5" cy="290.1" r="0.4" fill="#ffd9eb" opacity="0.63"><animate attributeName="opacity" values="0.63;.85;0.63" dur="2.3s" repeatCount="indefinite"/></circle>
+<circle cx="400.0" cy="117.3" r="1.2" fill="#ffd9eb" opacity="0.24"></circle>
+<circle cx="158.2" cy="257.4" r="0.7" fill="#ffd9eb" opacity="0.16"></circle>
+<circle cx="700.5" cy="303.3" r="0.6" fill="#ffd9eb" opacity="0.28"></circle>
+<circle cx="945.7" cy="98.5" r="0.7" fill="#ffd9eb" opacity="0.27"><animate attributeName="opacity" values="0.27;.85;0.27" dur="3.2s" repeatCount="indefinite"/></circle>
+<circle cx="569.9" cy="125.7" r="1.5" fill="#ffd9eb" opacity="0.42"></circle>
+<circle cx="667.6" cy="81.7" r="1.0" fill="#ffd9eb" opacity="0.30"></circle>
+<circle cx="792.1" cy="218.3" r="1.5" fill="#ffd9eb" opacity="0.20"></circle>
+<circle cx="1064.9" cy="109.2" r="1.4" fill="#ffd9eb" opacity="0.37"><animate attributeName="opacity" values="0.37;.85;0.37" dur="3.9s" repeatCount="indefinite"/></circle>
+<circle cx="918.0" cy="342.9" r="1.4" fill="#ffd9eb" opacity="0.43"></circle>
+<circle cx="32.1" cy="156.6" r="1.1" fill="#ffd9eb" opacity="0.32"></circle>
+<circle cx="1083.7" cy="147.9" r="1.4" fill="#ffd9eb" opacity="0.25"></circle>
+<circle cx="566.0" cy="72.0" r="0.9" fill="#ffd9eb" opacity="0.15"><animate attributeName="opacity" values="0.15;.85;0.15" dur="4.2s" repeatCount="indefinite"/></circle>
+<circle cx="726.8" cy="27.1" r="1.6" fill="#ffd9eb" opacity="0.33"></circle>
+<circle cx="685.9" cy="88.9" r="0.6" fill="#ffd9eb" opacity="0.39"></circle>
+<circle cx="1104.0" cy="49.6" r="0.7" fill="#ffd9eb" opacity="0.18"></circle>
+<circle cx="307.4" cy="87.2" r="0.4" fill="#ffd9eb" opacity="0.54"><animate attributeName="opacity" values="0.54;.85;0.54" dur="2.3s" repeatCount="indefinite"/></circle>
+<circle cx="596.8" cy="341.2" r="1.0" fill="#ffd9eb" opacity="0.65"></circle>
+<circle cx="640.0" cy="89.6" r="0.7" fill="#ffd9eb" opacity="0.52"></circle>
+<circle cx="486.8" cy="168.2" r="1.6" fill="#ffd9eb" opacity="0.61"></circle>
+<circle cx="1155.8" cy="337.8" r="0.6" fill="#ffd9eb" opacity="0.28"><animate attributeName="opacity" values="0.28;.85;0.28" dur="3.1s" repeatCount="indefinite"/></circle>
+<circle cx="604.5" cy="278.1" r="1.3" fill="#ffd9eb" opacity="0.22"></circle>
+<circle cx="495.5" cy="189.5" r="0.9" fill="#ffd9eb" opacity="0.39"></circle>
+<circle cx="562.5" cy="98.3" r="0.9" fill="#ffd9eb" opacity="0.22"></circle>
+<circle cx="1005.0" cy="308.8" r="0.5" fill="#ffd9eb" opacity="0.19"><animate attributeName="opacity" values="0.19;.85;0.19" dur="2.6s" repeatCount="indefinite"/></circle>
+<circle cx="703.7" cy="146.7" r="0.6" fill="#ffd9eb" opacity="0.24"></circle>
+<circle cx="226.4" cy="242.8" r="0.8" fill="#ffd9eb" opacity="0.58"></circle>
+<circle cx="281.9" cy="312.0" r="0.9" fill="#ffd9eb" opacity="0.35"></circle>
+<circle cx="1071.1" cy="316.2" r="1.0" fill="#ffd9eb" opacity="0.48"><animate attributeName="opacity" values="0.48;.85;0.48" dur="2.6s" repeatCount="indefinite"/></circle>
+<circle cx="316.9" cy="65.0" r="1.2" fill="#ffd9eb" opacity="0.61"></circle>
+<circle cx="1105.5" cy="179.0" r="1.5" fill="#ffd9eb" opacity="0.40"></circle>
+<circle cx="828.1" cy="287.8" r="1.1" fill="#ffd9eb" opacity="0.57"></circle>
+<circle cx="575.3" cy="83.3" r="0.9" fill="#ffd9eb" opacity="0.29"><animate attributeName="opacity" values="0.29;.85;0.29" dur="3.4s" repeatCount="indefinite"/></circle>
+<circle cx="953.2" cy="300.4" r="1.6" fill="#ffd9eb" opacity="0.25"></circle>
+<circle cx="1153.7" cy="286.1" r="1.0" fill="#ffd9eb" opacity="0.24"></circle>
+<circle cx="848.3" cy="24.2" r="0.7" fill="#ffd9eb" opacity="0.18"></circle>
+<g transform="translate(925 167)">
+<circle r="137" fill="none" stroke="#d775a7" stroke-opacity=".28" stroke-dasharray="2 9"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="50s" repeatCount="indefinite"/></circle>
+<ellipse rx="168" ry="57" transform="rotate(-22)" fill="none" stroke="#e49dbb" stroke-opacity=".4"/>
+<ellipse rx="165" ry="55" transform="rotate(24)" fill="none" stroke="#ad79d6" stroke-opacity=".35"/>
+<path d="M0 60 C-4 106 9 128 -8 169" fill="none" stroke="#75bba0" stroke-width="4"/>
+<path d="M-3 132 Q-69 79 -86 110 Q-68 147 -3 132 M3 110 Q60 65 84 84 Q66 120 3 110" fill="#29664f" stroke="#87c7a4" stroke-width="1.1"/>
+<g><animateTransform attributeName="transform" type="rotate" values="-4;4;-4" dur="9s" repeatCount="indefinite"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(0.00) scale(1)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.40" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(32.73) scale(1)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.40" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(65.45) scale(1)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.40" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(98.18) scale(1)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.40" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(130.91) scale(1)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.40" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(163.64) scale(1)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.40" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(196.36) scale(1)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.40" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(229.09) scale(1)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.40" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(261.82) scale(1)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.40" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(294.55) scale(1)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.40" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(327.27) scale(1)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.40" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(17.00) scale(0.74)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.49" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(57.00) scale(0.74)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.49" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(97.00) scale(0.74)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.49" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(137.00) scale(0.74)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.49" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(177.00) scale(0.74)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.49" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(217.00) scale(0.74)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.49" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(257.00) scale(0.74)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.49" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(297.00) scale(0.74)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.49" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(337.00) scale(0.74)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.49" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(9.00) scale(0.49)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.58" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(60.43) scale(0.49)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.58" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(111.86) scale(0.49)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.58" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(163.29) scale(0.49)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.58" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(214.71) scale(0.49)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.58" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(266.14) scale(0.49)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.58" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(317.57) scale(0.49)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.58" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(25.00) scale(0.27)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.67" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(97.00) scale(0.27)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.67" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(169.00) scale(0.27)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.67" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(241.00) scale(0.27)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.67" stroke-width="1.4"/>
+<path d="M0 14 C-58 -9 -68 -86 -24 -100 C13 -116 55 -81 43 -44 C34 -15 13 2 0 14 Z" transform="rotate(313.00) scale(0.27)" fill="url(#petal)" stroke="#ffc2d5" stroke-opacity="0.67" stroke-width="1.4"/>
+<circle r="6" fill="#ffe7e9" filter="url(#glow)"/></g>
+<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/><circle cx="137" r="3" fill="#ffe2f0" filter="url(#glow)"/><circle cx="-137" r="2" fill="#bfb0ff"/></g>
+</g>
+<g font-family="Arial, sans-serif">
+<text x="67" y="72" font-size="13" letter-spacing="5" fill="#e4a1c1">GENERATIVE ART / PETALS ROSE</text>
+<text x="64" y="152" font-family="Georgia, serif" font-size="65" font-style="italic" fill="url(#ink)">Divyabharathi</text>
+<text x="67" y="195" font-size="25" fill="#ffb9d4" font-family="Noto Sans Tamil, Latha, sans-serif">திவ்யபாரதி</text>
+<path d="M66 219 H635" stroke="url(#line)" stroke-width="1.4"/>
+<text x="67" y="252" font-size="16" letter-spacing="2.6" fill="#d7c2d8">ONE NAME. AN ENTIRE UNIVERSE.</text>
+<g fill="#ecb8cf" font-size="12" letter-spacing="1.6"><text x="67" y="310">22,186 TEXT PARTICLES</text><text x="276" y="310">/</text><text x="299" y="310">14 FLOWERS</text><text x="420" y="310">/</text><text x="442" y="310">TEXT SUPERNOVA</text></g>
+<text x="67" y="344" font-size="11" letter-spacing="2" fill="#9c829c">HTML • CSS • JAVASCRIPT • CANVAS</text>
+</g>
+<g fill="#ffc5df"><circle cx="1139" cy="47" r="4"/><circle cx="1139" cy="47" r="6" fill="none" stroke="#ffc5df"><animate attributeName="r" values="6;13;6" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="3s" repeatCount="indefinite"/></circle></g>
+
+<g opacity=".82" font-family="Georgia, Noto Sans Tamil, sans-serif" text-anchor="middle">
+<text x="1016.7" y="185.0" font-size="9" fill="#a1e8bd">Divyabharathi<animateTransform attributeName="transform" type="translate" values="0 0;72.7 0.0;0 0" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="5s" repeatCount="indefinite"/></text>
+<text x="1012.0" y="200.8" font-size="9" fill="#ffd3e8">திவ்யபாரதி<animateTransform attributeName="transform" type="translate" values="0 0;41.5 9.5;0 0" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="6s" repeatCount="indefinite"/></text>
+<text x="996.1" y="213.1" font-size="8" fill="#bba8ff">दिव्यभारती<animateTransform attributeName="transform" type="translate" values="0 0;69.7 30.4;0 0" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="7s" repeatCount="indefinite"/></text>
+<text x="983.5" y="225.7" font-size="10" fill="#ffd3e8">迪维亚巴拉蒂<animateTransform attributeName="transform" type="translate" values="0 0;49.6 51.1;0 0" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="8s" repeatCount="indefinite"/></text>
+<text x="963.6" y="233.4" font-size="10" fill="#bba8ff">Дивья Бхарати<animateTransform attributeName="transform" type="translate" values="0 0;36.2 57.7;0 0" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="5s" repeatCount="indefinite"/></text>
+<text x="948.1" y="257.2" font-size="10" fill="#bba8ff">ディヴィヤバーラティ<animateTransform attributeName="transform" type="translate" values="0 0;17.7 59.4;0 0" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="6s" repeatCount="indefinite"/></text>
+<text x="916.9" y="261.7" font-size="12" fill="#bba8ff">-.. .. ...-<animateTransform attributeName="transform" type="translate" values="0 0;-4.2 58.8;0 0" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="7s" repeatCount="indefinite"/></text>
+<text x="888.1" y="252.5" font-size="8" fill="#bba8ff">Divyabharathi<animateTransform attributeName="transform" type="translate" values="0 0;-28.1 50.6;0 0" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="8s" repeatCount="indefinite"/></text>
+<text x="857.6" y="247.1" font-size="11" fill="#a1e8bd">திவ்யபாரதி<animateTransform attributeName="transform" type="translate" values="0 0;-45.5 56.7;0 0" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="5s" repeatCount="indefinite"/></text>
+<text x="841.6" y="229.1" font-size="11" fill="#a1e8bd">दिव्यभारती<animateTransform attributeName="transform" type="translate" values="0 0;-69.3 28.3;0 0" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="6s" repeatCount="indefinite"/></text>
+<text x="844.3" y="207.8" font-size="10" fill="#bba8ff">迪维亚巴拉蒂<animateTransform attributeName="transform" type="translate" values="0 0;-42.3 19.3;0 0" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="7s" repeatCount="indefinite"/></text>
+<text x="825.3" y="193.9" font-size="9" fill="#a1e8bd">Дивья Бхарати<animateTransform attributeName="transform" type="translate" values="0 0;-67.7 5.8;0 0" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="8s" repeatCount="indefinite"/></text>
+<text x="823.9" y="176.0" font-size="9" fill="#a1e8bd">ディヴィヤバーラティ<animateTransform attributeName="transform" type="translate" values="0 0;-47.5 -4.8;0 0" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="5s" repeatCount="indefinite"/></text>
+<text x="836.5" y="160.0" font-size="11" fill="#bba8ff">-.. .. ...-<animateTransform attributeName="transform" type="translate" values="0 0;-35.8 -21.6;0 0" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="6s" repeatCount="indefinite"/></text>
+<text x="862.9" y="152.1" font-size="9" fill="#ffd3e8">Divyabharathi<animateTransform attributeName="transform" type="translate" values="0 0;-45.3 -40.4;0 0" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="7s" repeatCount="indefinite"/></text>
+<text x="865.9" y="130.6" font-size="10" fill="#ffd3e8">திவ்யபாரதி<animateTransform attributeName="transform" type="translate" values="0 0;-42.3 -36.8;0 0" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="8s" repeatCount="indefinite"/></text>
+<text x="887.2" y="115.8" font-size="10" fill="#ffd3e8">दिव्यभारती<animateTransform attributeName="transform" type="translate" values="0 0;-25.3 -34.2;0 0" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="5s" repeatCount="indefinite"/></text>
+<text x="917.4" y="112.5" font-size="9" fill="#a1e8bd">迪维亚巴拉蒂<animateTransform attributeName="transform" type="translate" values="0 0;-4.8 -48.3;0 0" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="6s" repeatCount="indefinite"/></text>
+<text x="946.8" y="116.8" font-size="12" fill="#ffd3e8">Дивья Бхарати<animateTransform attributeName="transform" type="translate" values="0 0;15.2 -33.8;0 0" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="7s" repeatCount="indefinite"/></text>
+<text x="973.8" y="123.7" font-size="12" fill="#bba8ff">ディヴィヤバーラティ<animateTransform attributeName="transform" type="translate" values="0 0;31.1 -36.6;0 0" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="8s" repeatCount="indefinite"/></text>
+<text x="985.2" y="143.1" font-size="12" fill="#ffd3e8">-.. .. ...-<animateTransform attributeName="transform" type="translate" values="0 0;31.1 -44.2;0 0" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="5s" repeatCount="indefinite"/></text>
+<text x="1028.0" y="144.3" font-size="12" fill="#a1e8bd">Divyabharathi<animateTransform attributeName="transform" type="translate" values="0 0;37.8 -23.0;0 0" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="6s" repeatCount="indefinite"/></text>
+<text x="1037.0" y="164.6" font-size="10" fill="#a1e8bd">திவ்யபாரதி<animateTransform attributeName="transform" type="translate" values="0 0;70.5 -18.5;0 0" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".1;.95;.1" dur="7s" repeatCount="indefinite"/></text>
+</g>
+</svg>
