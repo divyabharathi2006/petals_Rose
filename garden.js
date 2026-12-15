@@ -24,19 +24,28 @@ const novaTamilFonts=[
  '700 40px "Vijaya", "Nirmala UI", serif',
  '700 39px "Noto Serif Tamil", "Nirmala UI", serif'
 ];
-const novaSpriteCache=new Map();
+let novaNormalSprites=[],novaHeroSprites=[];
 const tamilWordRx=/[஀-௿]/;
-function buildTextSprite(word,color,font){
+// Create a bounded sprite set once per flower, not once per moving particle.
+function buildTextSprite(word,color,font,hero=false){
  const c=document.createElement('canvas'),q=c.getContext('2d');
- q.font=font;c.width=Math.ceil(q.measureText(word).width)+10;c.height=56;
+ const pad=hero?13:5;
+ q.font=font;c.width=Math.ceil(q.measureText(word).width)+pad*2;c.height=56+pad*2;
  q.font=font;q.fillStyle=color;q.textBaseline='middle';q.textAlign='left';
- q.shadowColor='rgba(255,255,255,.18)';q.shadowBlur=1.5;q.fillText(word,5,28);return c;
+ if(hero){q.shadowColor=color;q.shadowBlur=9;}
+ q.fillText(word,pad,c.height/2);
+ if(hero){q.shadowBlur=0;q.fillText(word,pad,c.height/2);}
+ return c;
 }
-function getNovaSprite(kind,tone,wordIndex,fontIndex){
- const key=`${kind}:${tone}:${wordIndex}:${fontIndex}`;let hit=novaSpriteCache.get(key);if(hit)return hit;
- const word=words[wordIndex],color=palettes[kind][Math.max(0,Math.min(3,tone))];
- const fonts=tamilWordRx.test(word)?novaTamilFonts:novaLatinFonts;
- hit=buildTextSprite(word,color,fonts[Math.abs(fontIndex)%fonts.length]);novaSpriteCache.set(key,hit);return hit;
+function prepareNovaSprites(){
+ novaNormalSprites=words.map((word,i)=>{
+  const fonts=tamilWordRx.test(word)?novaTamilFonts:novaLatinFonts;
+  return buildTextSprite(word,palettes[i%3][2],fonts[i%fonts.length]);
+ });
+ novaHeroSprites=words.map((word,i)=>{
+  const fonts=tamilWordRx.test(word)?novaTamilFonts:novaLatinFonts;
+  return buildTextSprite(word,palettes[(i+1)%3][3],fonts[(i+1)%fonts.length],true);
+ });
 }
 // Each species has a distinct silhouette, ring layout, curvature and palette.
 const FLOWERS = {
@@ -66,7 +75,7 @@ function makeSprites(){
   q.font=font;c.width=Math.ceil(q.measureText(word).width)+6;c.height=50;
   q.font=font;q.fillStyle=color;q.textBaseline='middle';q.fillText(word,3,25);return c;
  })));
- novaSpriteCache.clear();
+ prepareNovaSprites();
 }
 // Surface point: open position, bud position, and tangent along a text row.
 const particles=[],meshes=[],petals=[];
@@ -338,6 +347,7 @@ function draw(t){
  if(W<2||H<2||!sprites)return;
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.fillStyle='#030204';ctx.fillRect(0,0,W,H);
  if(viewMode==='auto'&&t>=36.5){novaFrame(t);updateHUD(t,TOTAL,false,'auto');return;}
+ if(viewMode==='auto'&&t>=32.6)buildNameMask();
  for(const [x,y,s] of dots){ctx.globalAlpha=.08+s*.19;ctx.fillStyle=s>.65?'#df8eba':'#b3a5b4';ctx.fillRect((x*W+t*s*.7)%W,y*H,s*1.3+.3,s*1.3+.3);}ctx.globalAlpha=1;
  const c=cameraAt(t),limit=countAt(t),focus=focusAt(t),macro=false,kind=0;
  depthPass(c,t);
@@ -393,6 +403,17 @@ const novaParticles=Array.from({length:NOVA_COUNT},(_,i)=>{
  const z=novaRand()*2-1,a=novaRand()*TAU,r=Math.sqrt(1-z*z),v=.22+Math.pow(novaRand(),.6)*1.19;
  return {x:r*Math.cos(a),y:r*Math.sin(a),z,a,v,s:.35+Math.pow(novaRand(),3)*2.3,h:novaRand(),j:novaRand(),word:i%words.length,source:Math.floor(i*TOTAL/NOVA_COUNT)};
 });
+// Sort immutable depth once. Adaptive rendering always keeps the first complete language cycle.
+const novaOrder=Array.from({length:NOVA_COUNT},(_,i)=>i).sort((a,b)=>novaParticles[b].z-novaParticles[a].z);
+let novaBudget=1800,novaCost=0,novaCadence=0,novaSamples=0;
+function tuneNova(cost,interval){
+ novaCost+=cost;novaCadence+=interval;novaSamples++;
+ if(novaSamples<10)return;
+ const avg=novaCost/novaSamples,pace=novaCadence/novaSamples;
+ if(avg>26||pace>42)novaBudget=Math.max(700,Math.floor(novaBudget*.72));
+ else if(avg<12&&pace<24)novaBudget=Math.min(NOVA_COUNT,novaBudget+240);
+ novaCost=0;novaCadence=0;novaSamples=0;
+}
 const nebula=Array.from({length:55},()=>({a:novaRand()*TAU,r:.08+novaRand()*.85,s:.05+novaRand()*.23,h:novaRand()}));
 let maskKey='',nameTargets=[],nameFont=60,nameY=0,tamilY=0;
 function buildNameMask(){
@@ -427,6 +448,15 @@ function makeGasTexture(){
  q.putImageData(im,0,0);return c;
 }
 const gasTexture=makeGasTexture();
+// Cache soft cloud glows; scaling a small bitmap is cheaper than rebuilding 55 gradients per frame.
+function makeCloudSprite(warm){
+ const c=document.createElement('canvas');c.width=c.height=128;
+ const q=c.getContext('2d'),g=q.createRadialGradient(64,64,0,64,64,64);
+ g.addColorStop(0,warm?'rgba(190,52,114,1)':'rgba(68,92,222,1)');
+ g.addColorStop(.45,'rgba(117,49,143,.45)');g.addColorStop(1,'rgba(0,0,0,0)');
+ q.fillStyle=g;q.fillRect(0,0,128,128);return c;
+}
+const novaClouds=[makeCloudSprite(false),makeCloudSprite(true)];
 
 function novaFrame(t){
  buildNameMask();const dt=t-36.5,m=Math.min(W,H),cx=W/2,cy=H/2;
@@ -436,43 +466,52 @@ function novaFrame(t){
  for(const [x,y,s] of dots){ctx.globalAlpha=.18+s*.45;ctx.fillStyle=s>.65?'#f5cfe9':'#b1c3ff';ctx.fillRect(x*W,y*H,.6+s*1.8,.6+s*1.8);}
  ctx.globalAlpha=1;ctx.save();ctx.globalCompositeOperation='lighter';
  const gasAlpha=ease(dt,.05,1.3)*(1-gather*.72),gasSize=m*(.20+1.9*travel);ctx.save();ctx.translate(cx,cy);ctx.rotate(dt*.045-.22);ctx.scale(1,.72);ctx.globalAlpha=gasAlpha*.9;ctx.drawImage(gasTexture,-gasSize/2,-gasSize/2,gasSize,gasSize);ctx.rotate(Math.PI*.84);ctx.globalAlpha=gasAlpha*.45;ctx.drawImage(gasTexture,-gasSize*.56,-gasSize*.56,gasSize*1.12,gasSize*1.12);ctx.restore();ctx.globalAlpha=1;
- for(const cloud of nebula){const a=cloud.a+dt*.085+cloud.r*2.5,r=cloud.r*size;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.57;const alpha=(.012+.019*cloud.h)*ease(dt,.18,2.2)*fade;glow(x,y,m*cloud.s,[[0,cloud.h>.52?`rgba(190,52,114,${alpha})`:`rgba(68,92,222,${alpha})`],[.45,`rgba(117,49,143,${alpha*.45})`],[1,'#0000']]);}
+ const cloudLimit=novaBudget<1500?14:24,cloudFade=ease(dt,.18,2.2)*fade;
+ for(let i=0;i<cloudLimit;i++){
+  const cloud=nebula[i],a=cloud.a+dt*.085+cloud.r*2.5,r=cloud.r*size;
+  const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.57,rr=m*cloud.s;
+  ctx.globalAlpha=(.018+.035*cloud.h)*cloudFade;
+  ctx.drawImage(novaClouds[cloud.h>.52?1:0],x-rr,y-rr,rr*2,rr*2);
+ }
+ ctx.globalAlpha=1;
  const flash=Math.exp(-dt*2.8);glow(cx,cy,m*(.2+travel*.7),[[0,`rgba(255,255,245,${flash})`],[.09,`rgba(255,209,157,${flash*.95})`],[.27,`rgba(255,83,147,${flash*.65})`],[1,'#0000']]);
  // Multiple expanding translucent shock fronts: bright leading rim and fading wake.
- for(let i=0;i<3;i++){const d=Math.max(0,dt-i*.24);if(d<=0||d>4.6)continue;const rr=m*(.016+d*.30),alpha=Math.exp(-d*.9)*(.75-i*.14);ctx.strokeStyle=`rgba(255,188,222,${alpha})`;ctx.lineWidth=1.1+3*Math.exp(-d);ctx.shadowBlur=14;ctx.shadowColor='#ff81d1';ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*.60,-.18+i*.23,0,TAU);ctx.stroke();ctx.shadowBlur=0;}
+ for(let i=0;i<3;i++){const d=Math.max(0,dt-i*.24);if(d<=0||d>4.6)continue;const rr=m*(.016+d*.30),alpha=Math.exp(-d*.9)*(.75-i*.14);ctx.strokeStyle=`rgba(255,188,222,${alpha})`;ctx.lineWidth=1.1+3*Math.exp(-d);ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*.60,-.18+i*.23,0,TAU);ctx.stroke();}
  // A visible language halo makes the blast read as words from every script.
  const haloAlpha=ease(t,37.2,40.2)*(1-ease(t,46.2,49));
  if(haloAlpha>0){
   for(let i=0;i<words.length;i++){
    const a=TAU*i/words.length + dt*.19 + (i%7)*.03,rr=m*(.17+.46*travel+(i%6)*.018),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.62+Math.cos(i*1.4+dt)*m*.012;
-   const kind=i%3===0?0:(i%3===1?1:2),fontIndex=i,sp=getNovaSprite(kind,3,i%words.length,fontIndex),h=(8+7*Math.sin(i*1.13+dt*1.7)**2)*(1-gather*.55),w=h*sp.width/sp.height,ang=a+Math.PI/2;
+   const sp=novaHeroSprites[i],h=(8+7*Math.sin(i*1.13+dt*1.7)**2)*(1-gather*.55),w=h*sp.width/sp.height,ang=a+Math.PI/2;
    ctx.setTransform(Math.cos(ang)*DPR,Math.sin(ang)*DPR,-Math.sin(ang)*DPR,Math.cos(ang)*DPR,x*DPR,y*DPR);
-   ctx.globalAlpha=haloAlpha*(.22+.24*Math.sin(i*1.9+dt)**2);ctx.shadowColor='#ff8fd4';ctx.shadowBlur=5;ctx.drawImage(sp,-w/2,-h/2,w,h);
+   ctx.globalAlpha=haloAlpha*(.22+.24*Math.sin(i*1.9+dt)**2);ctx.drawImage(sp,-w/2,-h/2,w,h);
   }
   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.shadowBlur=0;
  }
- // The supernova ejecta are real multilingual words, sampled from the full language catalog.
- // No square or dot debris: both near and far fragments are actual text sprites.
- const ejecta=[];
- for(let i=0;i<NOVA_COUNT;i++){
-  const p=novaParticles[i],src=particles[p.source],radius=size*p.v,spin=dt*.15*(.35+p.j),cos=Math.cos(spin),sin=Math.sin(spin),px=p.x*cos-p.y*sin,py=p.x*sin+p.y*cos,depth=1/(1+p.z*radius/m*.34);
-  const ox=cx+px*radius*depth,oy=cy+py*radius*depth*.76;
-  const target=nameTargets[i],x=mix(ox,target[0],gather),y=mix(oy,target[1],gather);
+ // Draw directly in precomputed depth order: no per-frame object allocation or sorting.
+ // The first complete cycle contains every unique spelling, regardless of quality.
+ const spinScale=dt*.15,angleFade=Math.exp(-dt*.23)*(1-gather);
+ const expansion=.72+.34*travel,alphaFade=1-gather*.14;
+ const budget=Math.min(NOVA_COUNT,Math.max(words.length,novaBudget));
+ ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0;
+ for(const i of novaOrder){
+  if(i>=budget)continue;
+  const p=novaParticles[i],radius=size*p.v,spin=spinScale*(.35+p.j),co=Math.cos(spin),si=Math.sin(spin);
+  const px=p.x*co-p.y*si,py=p.x*si+p.y*co,depth=1/(1+p.z*radius/m*.34);
+  const target=nameTargets[i],x=mix(cx+px*radius*depth,target[0],gather),y=mix(cy+py*radius*depth*.76,target[1],gather);
   if(x<-160||x>W+160||y<-80||y>H+80)continue;
-  const hero=i%23===0,word=hero?((i*5)%words.length):p.word;
-  const h=mix((hero?14+28*p.j:2.6+7.2*p.s)*depth*(.72+.34*travel),1.5,gather);
-  const alpha=clamp((hero?.98:.34+.58*p.j)*(1-gather*.14),.12,1);
-  const kind=hero?(i%3===0?0:(i%3===1?1:2)):src.kind;
-  const tone=hero?3:Math.max(1,src.tone);
-  ejecta.push({x,y,h,alpha,word,kind,tone,z:p.z,angle:(Math.atan2(py,px)*.30+Math.sin(i*2.17)*.55)*Math.exp(-dt*.23)*(1-gather),hero});
- }
- ejecta.sort((a,b)=>b.z-a.z);
- ctx.globalCompositeOperation='source-over';
- for(const e of ejecta){
-  const sp=getNovaSprite(e.kind,e.tone,e.word,Math.floor(e.word+e.x+e.y)),h=Math.max(.85,e.h),w=h*sp.width/sp.height;
-  const ca=Math.cos(e.angle)*DPR,sa=Math.sin(e.angle)*DPR;ctx.setTransform(ca,sa,-sa,ca,e.x*DPR,e.y*DPR);ctx.globalAlpha=e.alpha;
-  if(e.hero&&gather<.8){ctx.shadowColor=e.kind===1||e.kind===2?'#6de9af':'#ff9cd5';ctx.shadowBlur=7;}else ctx.shadowBlur=0;
-  ctx.drawImage(sp,-w/2,-h/2,w,h);
+  const hero=i<words.length||i%29===0,sp=(hero?novaHeroSprites:novaNormalSprites)[p.word];
+  const h=Math.max(.85,mix((hero?17+23*p.j:3.3+7.8*p.s)*depth*expansion,1.5,gather));
+  const w=h*sp.width/sp.height;
+  ctx.globalAlpha=clamp((hero?.98:.36+.56*p.j)*alphaFade,.12,1);
+  // Distant tiny fragments use axis-aligned draws; near words keep cinematic rotation.
+  if(hero||h>9){
+   const angle=(Math.atan2(py,px)*.30+Math.sin(i*2.17)*.55)*angleFade;
+   const ca=Math.cos(angle)*DPR,sa=Math.sin(angle)*DPR;
+   ctx.setTransform(ca,sa,-sa,ca,x*DPR,y*DPR);ctx.drawImage(sp,-w/2,-h/2,w,h);
+  }else{
+   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.drawImage(sp,x-w/2,y-h/2,w,h);
+  }
  }
  ctx.restore();
  // Resolve the particle mask into crisp, readable lettering, then hold.
@@ -521,8 +560,8 @@ $('seek').oninput=e=>{setView('auto',false);time=Number(e.target.value);playing=
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 window.addEventListener('keydown',e=>{if(['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();toggle();}if(e.key.toLowerCase()==='r')replay();});
 function frame(now){
-  const dt=Math.min(.1,(now-last)/1000);last=now;
-  if(playing){time=Math.min(DURATION,time+dt*Number($('speed').value));if(time>=DURATION){playing=false;syncPlay();}draw(time);frames++;}
+  const interval=now-last,dt=Math.min(.25,Math.max(0,interval/1000));last=now;
+  if(playing){time=Math.min(DURATION,time+dt*Number($('speed').value));if(time>=DURATION){playing=false;syncPlay();}const begin=performance.now();draw(time);if(viewMode==='auto'&&time>=36.5&&time<47.2)tuneNova(performance.now()-begin,interval);frames++;}
   if(now-lastEditor>50){updateCode(time);lastEditor=now;}
   if(now-fpsStart>=1000){$('fps').textContent=playing?Math.round(frames*1000/(now-fpsStart))+' FPS':'PAUSED';frames=0;fpsStart=now;}
   requestAnimationFrame(frame);
