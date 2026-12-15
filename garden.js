@@ -166,6 +166,7 @@ function generateLeaves(){
   }
 }
 function buildFlower(){
+ collapseReady=false;
  seed=8102026;particles.length=0;meshes.length=0;petals.length=0;makeSprites();generatePetals();generateStem();generateLeaves();
  if(particles.length!==TOTAL)throw Error(`Unexpected particle count: ${particles.length}`);
  particles.sort((a,b)=>a.rank-b.rank);drawItems=particles.map(p=>({p,x:0,y:0,z:0,h:0,a:0,alpha:0}));
@@ -194,10 +195,24 @@ function cameraAt(t){
  return camera(v[0],v[1],v[2],v.slice(3));
 }
 let W=1,H=1,DPR=1, focal=1;
+const collapseCanvas=document.createElement('canvas'),collapseCtx=collapseCanvas.getContext('2d');
+let collapseReady=false;
+function applySceneScale(t){
+ const native=Math.min(devicePixelRatio||1,1.5);
+ // Keep the explosion at no more than 640 x 480 physical pixels, even in fullscreen.
+ const scale=viewMode==='auto'&&t>=33&&t<47.2?Math.min(native,1,640/W,480/H):native;
+ const w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ DPR=scale;ctx.setTransform(DPR,0,0,DPR,0,0);
+}
 function resize(){
-  const rect=canvas.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,1.5);
-  W=rect.width;H=rect.height;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);
-  focal=Math.min(W*.98,H*1.13);ctx.setTransform(DPR,0,0,DPR,0,0);
+ const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;
+ focal=Math.min(W*.98,H*1.13);collapseReady=false;applySceneScale(0);
+}
+function captureCollapse(){
+ const scale=Math.min(1,640/W,480/H);
+ collapseCanvas.width=Math.max(1,Math.round(W*scale));collapseCanvas.height=Math.max(1,Math.round(H*scale));
+ collapseCtx.setTransform(1,0,0,1,0,0);collapseCtx.drawImage(canvas,0,0,collapseCanvas.width,collapseCanvas.height);collapseReady=true;
 }
 new ResizeObserver(()=>{resize();draw(time);}).observe(canvas);
 const dots=Array.from({length:95},()=>[rand(),rand(),rand()]);
@@ -206,7 +221,7 @@ const depthBuckets=Array.from({length:96},()=>[]);
 const countKeys=[[0,1344],[1,7025],[2,12398],[3,16672],[4,20035],[5,21112],[6,21747],[7,22062],[8,22093],[9,22164],[10,22184],[10.6,22186]];
 function countAt(t){for(let i=1;i<countKeys.length;i++){if(t<countKeys[i][0]){const a=countKeys[i-1],b=countKeys[i];return Math.round(mix(a[1],b[1],(t-a[0])/(b[0]-a[0])));}}return TOTAL;}
 function focusAt(t){return 'auto';}
-function phase(t){if(t<3.8)return ['01 / GATHER','assemble'];if(t<10)return ['02 / BLOOM','petalSurface'];if(t<18)return ['03 / ORBIT','cameraAt'];if(t<26)return ['04 / FULL FLOWER','draw'];if(t<33)return ['05 / FINAL ORBIT','cameraAt'];if(t<36.5)return ['06 / GRAVITATIONAL COLLAPSE','collapsePosition'];if(t<39.5)return ['07 / TEXT SUPERNOVA','novaFrame'];if(t<43.5)return ['08 / WORD NEBULA','novaFrame'];if(t<47)return ['09 / NAME FORMATION','novaFrame'];return ['10 / DIVYABHARATHI','novaFrame'];}
+function phase(t){if(t<3.8)return ['01 / GATHER','assemble'];if(t<10)return ['02 / BLOOM','petalSurface'];if(t<18)return ['03 / ORBIT','cameraAt'];if(t<26)return ['04 / FULL FLOWER','draw'];if(t<33)return ['05 / FINAL ORBIT','cameraAt'];if(t<36.5)return ['06 / GRAVITATIONAL COLLAPSE','liteCollapse'];if(t<39.5)return ['07 / TEXT SUPERNOVA','novaFrame'];if(t<43.5)return ['08 / WORD NEBULA','novaFrame'];if(t<47)return ['09 / NAME FORMATION','novaFrame'];return ['10 / DIVYABHARATHI','novaFrame'];}
 function project(x,y,z,c){
   const dx=x-c.eye[0],dy=y-c.eye[1],dz=z-c.eye[2],f=c.forward,r=c.right,u=c.up;
   return [dx*r[0]+dy*r[1]+dz*r[2],dx*u[0]+dy*u[1]+dz*u[2],dx*f[0]+dy*f[1]+dz*f[2]];
@@ -345,9 +360,15 @@ function surfaceWords(c,t,kind,alpha){
 
 function draw(t){
  if(W<2||H<2||!sprites)return;
+ if(viewMode==='auto'&&t>=33){
+  if(t<36.5&&!collapseReady)draw(32.9);
+  applySceneScale(t);
+  if(t<36.5)liteCollapse(t);else novaFrame(t);
+  updateHUD(t,TOTAL,false,'auto');return;
+ }
+ applySceneScale(t);
+ if(t<32.6)collapseReady=false;
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.fillStyle='#030204';ctx.fillRect(0,0,W,H);
- if(viewMode==='auto'&&t>=36.5){novaFrame(t);updateHUD(t,TOTAL,false,'auto');return;}
- if(viewMode==='auto'&&t>=32.6)buildNameMask();
  for(const [x,y,s] of dots){ctx.globalAlpha=.08+s*.19;ctx.fillStyle=s>.65?'#df8eba':'#b3a5b4';ctx.fillRect((x*W+t*s*.7)%W,y*H,s*1.3+.3,s*1.3+.3);}ctx.globalAlpha=1;
  const c=cameraAt(t),limit=countAt(t),focus=focusAt(t),macro=false,kind=0;
  depthPass(c,t);
@@ -374,7 +395,7 @@ function draw(t){
  if(macro)surfaceWords(c,t,kind,macroAlpha);
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;
  const g=ctx.createRadialGradient(W/2,H*.48,Math.min(W,H)*.23,W/2,H*.48,Math.max(W,H)*.73);g.addColorStop(0,'#0000');g.addColorStop(1,'#03020477');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- if(viewMode==='auto'&&t>33){const q=ease(t,33,36.5);const center=project(0,-.45,0,c);const x=W/2+center[0]*focal/center[2],y=H/2-center[1]*focal/center[2];coreGlow(x,y,q);}
+ if(viewMode==='auto'&&t>=32.6&&!collapseReady){captureCollapse();buildNameMask();}
  updateHUD(t,limit,macro,focus);
 }
 function updateHUD(t,limit,macro,focus){
@@ -396,7 +417,7 @@ function coreGlow(x,y,q){
  ctx.strokeStyle=`rgba(255,191,221,${q*.5})`;ctx.lineWidth=.7;
  for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(x,y,m*(.09+.11*i)*(1-q*.83),m*(.024+.023*i)*(1-q*.83),q*3+i*1.05,0,TAU);ctx.stroke();}ctx.restore();
 }
-const NOVA_COUNT=6400;
+const NOVA_COUNT=140;
 let novaSeed=27701;
 function novaRand(){novaSeed=(Math.imul(novaSeed,1664525)+1013904223)>>>0;return novaSeed/4294967296;}
 const novaParticles=Array.from({length:NOVA_COUNT},(_,i)=>{
@@ -405,16 +426,15 @@ const novaParticles=Array.from({length:NOVA_COUNT},(_,i)=>{
 });
 // Sort immutable depth once. Adaptive rendering always keeps the first complete language cycle.
 const novaOrder=Array.from({length:NOVA_COUNT},(_,i)=>i).sort((a,b)=>novaParticles[b].z-novaParticles[a].z);
-let novaBudget=1800,novaCost=0,novaCadence=0,novaSamples=0;
+// Hard cap: prioritize responsiveness over density; never raise above 140 words.
+let novaBudget=NOVA_COUNT,novaSamples=0,novaSlow=0;
 function tuneNova(cost,interval){
- novaCost+=cost;novaCadence+=interval;novaSamples++;
- if(novaSamples<10)return;
- const avg=novaCost/novaSamples,pace=novaCadence/novaSamples;
- if(avg>26||pace>42)novaBudget=Math.max(700,Math.floor(novaBudget*.72));
- else if(avg<12&&pace<24)novaBudget=Math.min(NOVA_COUNT,novaBudget+240);
- novaCost=0;novaCadence=0;novaSamples=0;
+ if(cost>20||interval>42)novaSlow++;
+ if(++novaSamples<6)return;
+ if(novaSlow>=2)novaBudget=Math.max(words.length,Math.floor(novaBudget*.65));
+ novaSamples=0;novaSlow=0;
 }
-const nebula=Array.from({length:55},()=>({a:novaRand()*TAU,r:.08+novaRand()*.85,s:.05+novaRand()*.23,h:novaRand()}));
+const nebula=Array.from({length:3},()=>({a:novaRand()*TAU,r:.08+novaRand()*.85,s:.05+novaRand()*.23,h:novaRand()}));
 let maskKey='',nameTargets=[],nameFont=60,nameY=0,tamilY=0;
 function buildNameMask(){
  const key=W+'x'+H;if(maskKey===key)return;maskKey=key;
@@ -458,64 +478,73 @@ function makeCloudSprite(warm){
 }
 const novaClouds=[makeCloudSprite(false),makeCloudSprite(true)];
 
+// Lightweight cosmic finale: no per-word transforms, no live shadows, no per-frame gradients.
+function makeFlashSprite(){
+ const c=document.createElement('canvas');c.width=c.height=96;
+ const q=c.getContext('2d'),g=q.createRadialGradient(48,48,0,48,48,48);
+ g.addColorStop(0,'#fff7e8');g.addColorStop(.12,'#ffd4ad');g.addColorStop(.35,'rgba(255,87,157,.55)');g.addColorStop(1,'rgba(255,70,140,0)');
+ q.fillStyle=g;q.fillRect(0,0,96,96);return c;
+}
+const novaFlash=makeFlashSprite();
+function liteCollapse(t){
+ const q=ease(t,33,36.5),m=Math.min(W,H),cx=W/2,cy=H/2;
+ ctx.globalAlpha=1;ctx.fillStyle='#030204';ctx.fillRect(0,0,W,H);
+ if(collapseReady){
+  const scale=Math.max(.012,1-q),w=W*scale,h=H*scale;
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(q*q*3.7);
+  ctx.globalAlpha=1-ease(q,.76,1);ctx.drawImage(collapseCanvas,-w/2,-h/2,w,h);ctx.restore();
+ }
+ const r=m*(.025+.19*q);ctx.globalAlpha=q;
+ ctx.drawImage(novaFlash,cx-r,cy-r,r*2,r*2);ctx.globalAlpha=1;
+}
 function novaFrame(t){
- buildNameMask();const dt=t-36.5,m=Math.min(W,H),cx=W/2,cy=H/2;
- const travel=(1-Math.exp(-dt*.56)),size=m*(.006+1.22*travel),gather=ease(t,42.2,47.2),fade=1-gather*.78;
- ctx.fillStyle='#020208';ctx.fillRect(0,0,W,H);
- // Starfield and broad luminous gas clouds with a slowly turning spiral.
- for(const [x,y,s] of dots){ctx.globalAlpha=.18+s*.45;ctx.fillStyle=s>.65?'#f5cfe9':'#b1c3ff';ctx.fillRect(x*W,y*H,.6+s*1.8,.6+s*1.8);}
- ctx.globalAlpha=1;ctx.save();ctx.globalCompositeOperation='lighter';
- const gasAlpha=ease(dt,.05,1.3)*(1-gather*.72),gasSize=m*(.20+1.9*travel);ctx.save();ctx.translate(cx,cy);ctx.rotate(dt*.045-.22);ctx.scale(1,.72);ctx.globalAlpha=gasAlpha*.9;ctx.drawImage(gasTexture,-gasSize/2,-gasSize/2,gasSize,gasSize);ctx.rotate(Math.PI*.84);ctx.globalAlpha=gasAlpha*.45;ctx.drawImage(gasTexture,-gasSize*.56,-gasSize*.56,gasSize*1.12,gasSize*1.12);ctx.restore();ctx.globalAlpha=1;
- const cloudLimit=novaBudget<1500?14:24,cloudFade=ease(dt,.18,2.2)*fade;
- for(let i=0;i<cloudLimit;i++){
-  const cloud=nebula[i],a=cloud.a+dt*.085+cloud.r*2.5,r=cloud.r*size;
-  const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.57,rr=m*cloud.s;
-  ctx.globalAlpha=(.018+.035*cloud.h)*cloudFade;
-  ctx.drawImage(novaClouds[cloud.h>.52?1:0],x-rr,y-rr,rr*2,rr*2);
+ buildNameMask();
+ const dt=Math.max(0,t-36.5),m=Math.min(W,H),cx=W/2,cy=H/2;
+ const travel=1-Math.exp(-dt*.65),radius=m*(.02+.78*travel),gather=ease(t,42.2,47.2);
+ ctx.globalAlpha=1;ctx.fillStyle='#020208';ctx.fillRect(0,0,W,H);
+ // Only 24 static stars, one gas texture and up to three small cached cloud sprites.
+ ctx.fillStyle='#8883aa';ctx.globalAlpha=.45*(1-gather*.7);
+ for(let i=0;i<24;i++){const [x,y,v]=dots[i];ctx.fillRect(x*W,y*H,1+v,1+v);}
+ const gasSize=m*(.16+1.35*travel);
+ ctx.globalAlpha=ease(dt,.12,1.3)*(1-gather*.92)*.65;
+ ctx.drawImage(gasTexture,cx-gasSize/2,cy-gasSize*.35,gasSize,gasSize*.7);
+ if(gather<.9){
+  for(let i=0;i<nebula.length;i++){
+   const p=nebula[i],a=p.a+dt*.08,rr=p.r*radius,sz=m*p.s*.7;
+   ctx.globalAlpha=.09*(1-gather)*travel;
+   ctx.drawImage(novaClouds[p.h>.52?1:0],cx+Math.cos(a)*rr-sz,cy+Math.sin(a)*rr*.62-sz,sz*2,sz*2);
+  }
+ }
+ const flash=Math.exp(-dt*3.4),fr=m*(.18+.40*travel);
+ if(flash>.015){ctx.globalAlpha=flash;ctx.drawImage(novaFlash,cx-fr,cy-fr,fr*2,fr*2);}
+ if(dt<2.4){
+  const rr=m*(.025+dt*.27);ctx.globalAlpha=Math.exp(-dt*1.5)*.55;
+  ctx.strokeStyle='#ffbbdf';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*.66,-.15,0,TAU);ctx.stroke();
+ }
+ // The first cycle includes every distinct name spelling (including Morse).
+ // Keep words horizontal and readable; no per-particle setTransform, sort or shadow.
+ const spin=dt*.10,co=Math.cos(spin),si=Math.sin(spin),budget=Math.min(NOVA_COUNT,Math.max(words.length,novaBudget));
+ if(gather<.995){
+  for(const i of novaOrder){
+   if(i>=budget)continue;
+   const p=novaParticles[i],hero=i<words.length,rr=radius*p.v;
+   const px=p.x*co-p.y*si,py=p.x*si+p.y*co,depth=1/(1+p.z*.18);
+   const target=nameTargets[i],x=mix(cx+px*rr*depth,target[0],gather),y=mix(cy+py*rr*.72*depth,target[1],gather);
+   if(x<-100||x>W+100||y<-30||y>H+30)continue;
+   const sp=(hero?novaHeroSprites:novaNormalSprites)[p.word];
+   const h=mix(hero?17+9*p.j:9+7*p.s,2.8,gather),w=h*sp.width/sp.height;
+   ctx.globalAlpha=(hero?.93:.55+.3*p.j)*(1-gather*.65);
+   ctx.drawImage(sp,x-w/2,y-h/2,w,h);
+  }
+ }
+ const reveal=ease(t,45.7,48.5);
+ if(reveal>0){
+  ctx.globalAlpha=reveal;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='#ffdeef';ctx.font=`italic 700 ${nameFont}px Georgia, serif`;ctx.fillText('Divyabharathi',cx,nameY);
+  ctx.fillStyle='#f9d3ef';ctx.font=`700 ${nameFont*.43}px "Noto Sans Tamil", "Nirmala UI", sans-serif`;ctx.fillText('திவ்யபாரதி',cx,tamilY);
+  ctx.fillStyle='#c8a6cd';ctx.font='11px system-ui,sans-serif';ctx.fillText('O N E  N A M E  ·  A N  E N T I R E  U N I V E R S E',cx,H*.75);
  }
  ctx.globalAlpha=1;
- const flash=Math.exp(-dt*2.8);glow(cx,cy,m*(.2+travel*.7),[[0,`rgba(255,255,245,${flash})`],[.09,`rgba(255,209,157,${flash*.95})`],[.27,`rgba(255,83,147,${flash*.65})`],[1,'#0000']]);
- // Multiple expanding translucent shock fronts: bright leading rim and fading wake.
- for(let i=0;i<3;i++){const d=Math.max(0,dt-i*.24);if(d<=0||d>4.6)continue;const rr=m*(.016+d*.30),alpha=Math.exp(-d*.9)*(.75-i*.14);ctx.strokeStyle=`rgba(255,188,222,${alpha})`;ctx.lineWidth=1.1+3*Math.exp(-d);ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*.60,-.18+i*.23,0,TAU);ctx.stroke();}
- // A visible language halo makes the blast read as words from every script.
- const haloAlpha=ease(t,37.2,40.2)*(1-ease(t,46.2,49));
- if(haloAlpha>0){
-  for(let i=0;i<words.length;i++){
-   const a=TAU*i/words.length + dt*.19 + (i%7)*.03,rr=m*(.17+.46*travel+(i%6)*.018),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.62+Math.cos(i*1.4+dt)*m*.012;
-   const sp=novaHeroSprites[i],h=(8+7*Math.sin(i*1.13+dt*1.7)**2)*(1-gather*.55),w=h*sp.width/sp.height,ang=a+Math.PI/2;
-   ctx.setTransform(Math.cos(ang)*DPR,Math.sin(ang)*DPR,-Math.sin(ang)*DPR,Math.cos(ang)*DPR,x*DPR,y*DPR);
-   ctx.globalAlpha=haloAlpha*(.22+.24*Math.sin(i*1.9+dt)**2);ctx.drawImage(sp,-w/2,-h/2,w,h);
-  }
-  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.shadowBlur=0;
- }
- // Draw directly in precomputed depth order: no per-frame object allocation or sorting.
- // The first complete cycle contains every unique spelling, regardless of quality.
- const spinScale=dt*.15,angleFade=Math.exp(-dt*.23)*(1-gather);
- const expansion=.72+.34*travel,alphaFade=1-gather*.14;
- const budget=Math.min(NOVA_COUNT,Math.max(words.length,novaBudget));
- ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0;
- for(const i of novaOrder){
-  if(i>=budget)continue;
-  const p=novaParticles[i],radius=size*p.v,spin=spinScale*(.35+p.j),co=Math.cos(spin),si=Math.sin(spin);
-  const px=p.x*co-p.y*si,py=p.x*si+p.y*co,depth=1/(1+p.z*radius/m*.34);
-  const target=nameTargets[i],x=mix(cx+px*radius*depth,target[0],gather),y=mix(cy+py*radius*depth*.76,target[1],gather);
-  if(x<-160||x>W+160||y<-80||y>H+80)continue;
-  const hero=i<words.length||i%29===0,sp=(hero?novaHeroSprites:novaNormalSprites)[p.word];
-  const h=Math.max(.85,mix((hero?17+23*p.j:3.3+7.8*p.s)*depth*expansion,1.5,gather));
-  const w=h*sp.width/sp.height;
-  ctx.globalAlpha=clamp((hero?.98:.36+.56*p.j)*alphaFade,.12,1);
-  // Distant tiny fragments use axis-aligned draws; near words keep cinematic rotation.
-  if(hero||h>9){
-   const angle=(Math.atan2(py,px)*.30+Math.sin(i*2.17)*.55)*angleFade;
-   const ca=Math.cos(angle)*DPR,sa=Math.sin(angle)*DPR;
-   ctx.setTransform(ca,sa,-sa,ca,x*DPR,y*DPR);ctx.drawImage(sp,-w/2,-h/2,w,h);
-  }else{
-   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.drawImage(sp,x-w/2,y-h/2,w,h);
-  }
- }
- ctx.restore();
- // Resolve the particle mask into crisp, readable lettering, then hold.
- const reveal=ease(t,46.1,48.7);if(reveal>0){ctx.save();ctx.globalAlpha=reveal;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#ff74ba';ctx.shadowBlur=22;ctx.fillStyle='rgba(255,196,226,.28)';ctx.font=`italic 700 ${nameFont*1.03}px "Palatino Linotype", Georgia, serif`;ctx.fillText('Divyabharathi',cx+1.2,nameY+1.8);ctx.fillStyle='#ffdeef';ctx.font=`italic 700 ${nameFont}px Georgia, serif`;ctx.fillText('Divyabharathi',cx,nameY);ctx.fillStyle='rgba(255,255,255,.16)';ctx.font=`700 ${nameFont*.95}px "Trebuchet MS", "Segoe UI", sans-serif`;ctx.fillText('Divyabharathi',cx,nameY-1.2);ctx.shadowBlur=11;ctx.fillStyle='#f9d3ef';ctx.font=`700 ${nameFont*.43}px "Noto Sans Tamil", "Nirmala UI", sans-serif`;ctx.fillText('திவ்யபாரதி',cx,tamilY);ctx.fillStyle='rgba(255,229,245,.42)';ctx.font=`700 ${nameFont*.40}px "Noto Serif Tamil", "Nirmala UI", serif`;ctx.fillText('திவ்யபாரதி',cx,tamilY+1.2);ctx.shadowBlur=0;ctx.font='11px system-ui,sans-serif';ctx.fillStyle='#c8a6cd';ctx.fillText('O N E  N A M E  ·  A N  E N T I R E  U N I V E R S E',cx,H*.75);ctx.restore();}
 }
 
 // Live source editor: displays genuine catalog entries and actual function source.
@@ -525,7 +554,7 @@ function appendTokens(el,line){
   const rx=/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\/\/.*$|\b(?:const|let|return|function|for|if|else|new|Math|lang|text)\b|\b\d+(?:\.\d+)?\b)/g;
   let start=0;for(const m of line.matchAll(rx)){el.append(document.createTextNode(line.slice(start,m.index)));const s=document.createElement('span');s.textContent=m[0];s.className=m[0].startsWith('//')?'tok-comment':/^["']/.test(m[0])?'tok-string':/^\d/.test(m[0])?'tok-number':'tok-key';el.append(s);start=m.index+m[0].length;}el.append(document.createTextNode(line.slice(start)));
 }
-const functions={assemble,petalSurface,cameraAt,project,stemCenter,leafSurface,draw,collapsePosition,novaFrame,surfaceWords};
+const functions={assemble,petalSurface,cameraAt,project,stemCenter,leafSurface,draw,collapsePosition,liteCollapse,novaFrame,surfaceWords};
 function updateCode(t,force=false){
   if(t>=33&&viewMode==='auto'&&tab==='data'){tab='engine';$('engineTab').classList.add('active');$('dataTab').classList.remove('active');}
   const active=phase(t)[1];$('activeFunction').textContent=active+'()';
@@ -562,7 +591,7 @@ window.addEventListener('keydown',e=>{if(['INPUT','SELECT','BUTTON'].includes(e.
 function frame(now){
   const interval=now-last,dt=Math.min(.25,Math.max(0,interval/1000));last=now;
   if(playing){time=Math.min(DURATION,time+dt*Number($('speed').value));if(time>=DURATION){playing=false;syncPlay();}const begin=performance.now();draw(time);if(viewMode==='auto'&&time>=36.5&&time<47.2)tuneNova(performance.now()-begin,interval);frames++;}
-  if(now-lastEditor>50){updateCode(time);lastEditor=now;}
+  if(now-lastEditor>(viewMode==='auto'&&time>=33?250:50)){updateCode(time);lastEditor=now;}
   if(now-fpsStart>=1000){$('fps').textContent=playing?Math.round(frames*1000/(now-fpsStart))+' FPS':'PAUSED';frames=0;fpsStart=now;}
   requestAnimationFrame(frame);
 }
